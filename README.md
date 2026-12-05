@@ -1,11 +1,11 @@
 # Search Fragments
 
-**The gate before your agent answers.** When a user half-remembers something your agent can't confidently place, one call returns a verdict on whether it can be reached, with the evidence or leads behind it, so the agent knows whether to answer, keep looking or say it can't place it, instead of inventing. Not for well-known facts, where normal search is faster.
+**Know if it can be found before you spend the effort.** When a user half-remembers something (a film, song, book, game, person, event) or asks about a paper or study (which paper showed it, was it retracted or replicated, what the reviewers said), your agent checks with Search Fragments before answering. It works with your model, not instead of it: pass the model's own guess as `my_guess` and the result says CONFIRMED (with a quoted source to cite), FOUND_DIFFERENT (check before answering) or CANNOT_TELL (say it is a guess). Not for well-known facts, where normal search is faster.
 
-**Tools:** `resolve_fragment`, `verify_claim`, `submit_resolution_feedback`
+**Tools:** `gate_probe` (check before answering, optional `my_guess`), `resolve_fragment`, `verify_claim`, `submit_resolution_feedback`
 **Free. No signup required.**
 
-Available in [Claude](https://claude.ai/directory/search-fragments), [Cursor](https://cursor.directory/plugins/search-fragments), [Raycast](https://www.raycast.com/raycast/model-context-protocol-registry) and [GitHub](https://github.com/mcp/com.searchfragments/search-fragments), or add the URL below to any MCP-compatible agent.
+Available in [Claude](https://claude.ai/directory/search-fragments), [Grok](https://searchfragments.com/docs#grok), [Cursor](https://cursor.directory/plugins/search-fragments), [Raycast](https://www.raycast.com/raycast/model-context-protocol-registry) and [GitHub](https://github.com/mcp/com.searchfragments/search-fragments), or add the URL below to any MCP-compatible agent.
 
 ```json
 {
@@ -37,7 +37,7 @@ More on the design philosophy: [searchfragments.com/why](https://searchfragments
 |---|---|
 | Type | Remote, streamable-http MCP server |
 | Endpoint | `https://searchfragments.com/api/mcp` |
-| Tools | `resolve_fragment` (a verdict on a half-remembered fragment, with evidence or leads), `verify_claim` (check a specific factual claim against current sources), `submit_resolution_feedback` (report whether a result was right) |
+| Tools | `gate_probe` (a few-second check before answering; with `my_guess` it confirms or questions the model's own answer), `resolve_fragment` (a verdict on a half-remembered fragment, with evidence or leads), `verify_claim` (check a specific factual claim against current sources), `submit_resolution_feedback` (report whether a result was right) |
 | Auth | None required for basic use (free tier). OAuth 2.0 (Authorization Code + PKCE) available for authenticated use. |
 | Registry | [MCP Registry](https://registry.modelcontextprotocol.io) — `com.searchfragments/search-fragments` |
 

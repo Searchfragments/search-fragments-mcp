@@ -1,11 +1,11 @@
 # Search Fragments
 
-**Know if it can be found before you spend the effort.** When a user half-remembers something (a film, song, book, game, person, event) or asks about a paper or study (which paper showed it, was it retracted or replicated, what the reviewers said), your agent checks with Search Fragments before answering. It works with your model, not instead of it: pass the model's own guess as `my_guess` and the result says CONFIRMED (with a quoted source to cite), FOUND_DIFFERENT (check before answering) or CANNOT_TELL (say it is a guess). Not for well-known facts, where normal search is faster.
+**Know if it can be found before you spend the effort, and fix what your AI answered.** When a user half-remembers something (a film, song, book, game, person, event) or asks about a paper or study, your agent checks with Search Fragments before answering. It works with your model, not instead of it: pass the model's own answer as `my_guess` (with the year and maker it believes) and the result says CONFIRMED (with a quoted source), FOUND_DIFFERENT or CANNOT_TELL, corrects wrong details with a quote, flags when the user meant another version, and returns an `answer_card`: one complete record of the answer with its DOI or registry ID and any retraction, every field sourced. It is also a citation checker: find the paper, correct the reference, get the DOI. Not for well-known facts, where normal search is faster.
 
 **Tools:** `gate_probe` (check before answering, optional `my_guess`), `resolve_fragment`, `verify_claim`, `submit_resolution_feedback`
 **Free. No signup required.**
 
-Available in [Claude](https://claude.ai/directory/search-fragments), [Grok](https://searchfragments.com/docs#grok), [Cursor](https://cursor.directory/plugins/search-fragments), [Raycast](https://www.raycast.com/raycast/model-context-protocol-registry) and [GitHub](https://github.com/mcp/com.searchfragments/search-fragments), or add the URL below to any MCP-compatible agent.
+Available in [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6af9c8e708808191b8b27da399215657), [Claude](https://claude.ai/directory/search-fragments), [Gemini](https://searchfragments.com/docs#gemini), [Grok](https://searchfragments.com/docs#grok), [Le Chat](https://searchfragments.com/docs#le-chat), [Cursor](https://cursor.directory/plugins/search-fragments), [Raycast](https://www.raycast.com/raycast/model-context-protocol-registry) and [GitHub](https://github.com/mcp/com.searchfragments/search-fragments), or add the URL below to any MCP-compatible agent.
 
 ```json
 {

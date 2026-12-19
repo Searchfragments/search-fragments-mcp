@@ -1,8 +1,12 @@
 # Search Fragments
 
-**Know if it can be found before you spend the effort, and fix what your AI answered.** When a user half-remembers something (a film, song, book, game, person, event) or asks about a paper or study, your agent checks with Search Fragments before answering. It works with your model, not instead of it: pass the model's own answer as `my_guess` (with the year and maker it believes) and the result says CONFIRMED (with a quoted source), FOUND_DIFFERENT or CANNOT_TELL, corrects wrong details with a quote, flags when the user meant another version, and returns an `answer_card`: one complete record of the answer with its DOI or registry ID and any retraction, every field sourced. It is also a citation checker: find the paper, correct the reference, get the DOI. Not for well-known facts, where normal search is faster.
+**One API. Every AI checked. A verdict you can ship.**
 
-**Tools:** `gate_probe` (check before answering, optional `my_guess`), `resolve_fragment`, `verify_claim`, `submit_resolution_feedback`
+Search Fragments is the verdict engine for AI agents and the people who use them: a sourced answer, leads to follow, or not reachable. Ask a question, check a fact, describe something you half-remember, or bring a whole document. Search Fragments checks it against every AI and source and returns one verdict, so you know where you stand before you spend the effort.
+
+When a user half-remembers something (a film, song, book, game, person, event) or asks about a paper or study, your agent checks with Search Fragments before answering. It works with your model, not instead of it: pass the model's own answer as `my_guess` (with the year and maker it believes) and the result says CONFIRMED (with a quoted source), FOUND_DIFFERENT or CANNOT_TELL, corrects wrong details with a quote, flags when the user meant another version, and returns an `answer_card`: one complete record of the answer with its DOI or registry ID and any retraction, every field sourced. For a whole document or reference list (Word, PDF or text), `scan_document` runs the verdict engine on each checkable element, one element at a time. Not for well-known facts, where normal search is faster.
+
+**Tools:** `scan_document` (a whole document or reference list, one element at a time), `gate_probe` (check before answering, optional `my_guess`), `resolve_fragment`, `verify_claim`, `submit_resolution_feedback`
 **Free. No signup required.**
 
 Available in [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6af9c8e708808191b8b27da399215657), [Claude](https://claude.ai/directory/search-fragments), [Gemini](https://searchfragments.com/docs#gemini), [Grok](https://searchfragments.com/docs#grok), [Le Chat](https://searchfragments.com/docs#le-chat), [Cursor](https://cursor.directory/plugins/search-fragments), [Raycast](https://www.raycast.com/raycast/model-context-protocol-registry) and [GitHub](https://github.com/mcp/com.searchfragments/search-fragments), or add the URL below to any MCP-compatible agent.
@@ -21,7 +25,7 @@ Available in [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6af9c8e708808
 
 AI agents tend to become confidently wrong on fragmented queries: partial memories, indirect relationships, missing names. There's real signal in the fragment — enough for a model to recognize the pattern — but not enough to verify an answer from memory alone. The result is fluent, specific, and wrong.
 
-Search Fragments is the gate between the question and the answer. Every `resolve_fragment` result carries a verdict, and each verdict is a move for the agent:
+Search Fragments is the verdict engine that decides, before the effort is spent, whether the search mission is viable. Every `resolve_fragment` result carries a verdict, and each verdict is a move for the agent:
 
 - **ORIGIN_OF_TRUTH** — found, and the evidence check passed. *Agent move: answer, and cite the sources.*
 - **PARTIAL_ORIGIN** — leads worth following that could not be confirmed. *Agent move: follow them or show them; do not assert any of them as the answer.*
@@ -37,7 +41,7 @@ More on the design philosophy: [searchfragments.com/why](https://searchfragments
 |---|---|
 | Type | Remote, streamable-http MCP server |
 | Endpoint | `https://searchfragments.com/api/mcp` |
-| Tools | `gate_probe` (a few-second check before answering; with `my_guess` it confirms or questions the model's own answer), `resolve_fragment` (a verdict on a half-remembered fragment, with evidence or leads), `verify_claim` (check a specific factual claim against current sources), `submit_resolution_feedback` (report whether a result was right) |
+| Tools | `scan_document` (a whole document or reference list in Word, PDF or text: runs the verdict engine on each checkable element, one element at a time, and returns one verdict per element with its sources; at most 25 elements per scan, pass `offset` for the next 25), `gate_probe` (a few-second check before answering; with `my_guess` it confirms or questions the model's own answer), `resolve_fragment` (a verdict on a half-remembered fragment, with evidence or leads), `verify_claim` (check a specific factual claim against current sources), `submit_resolution_feedback` (report whether a result was right) |
 | Auth | None required for basic use (free tier). OAuth 2.0 (Authorization Code + PKCE) available for authenticated use. |
 | Registry | [MCP Registry](https://registry.modelcontextprotocol.io) — `com.searchfragments/search-fragments` |
 

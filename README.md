@@ -1,8 +1,12 @@
 # Search Fragments
 
-**Cross-check answers, documents, and research all in one place — every AI and source, one verdict.**
+**Cross-check answers and research all in one place.**
 
-Cross-check answers, documents, and research all in one place — every AI and source, one verdict. Ask a question or drop in a whole document: Search Fragments is the verdict engine and improvement engine for AI agents and humans. It checks claims, citations, and half-remembered details against every AI and primary source, saving you opening multiple tabs and using multiple agents. Start with a whole document via scan_document (or searchfragments.com/scan), verify a single claim, or trace a half-remembered study or work. Every point gets one clear verdict: supported with quoted provenance, leads worth chasing, or not reachable when sources cannot reach it.
+Ask a question or drop in a document. Search Fragments checks it against every AI and source, and tells you what’s supported, what’s worth chasing, and what can’t be found.
+
+Is what you’re looking for findable?
+
+This saves you opening multiple tabs and using multiple agents.
 
 Search Fragments is the verdict engine for AI agents and the people who use them: a sourced answer, leads to follow, or not reachable. Ask a question, check a fact, describe something you half-remember, or bring a whole document. Search Fragments checks it against every AI and source and returns one verdict, so you know where you stand before you spend the effort.
 
@@ -43,7 +47,7 @@ More on the design philosophy: [searchfragments.com/why](https://searchfragments
 |---|---|
 | Type | Remote, streamable-http MCP server |
 | Endpoint | `https://searchfragments.com/api/mcp` |
-| Tools | `scan_document` (a whole document or reference list in Word, PDF or text: runs the verdict engine on each checkable element, one element at a time, and returns one verdict per element with its sources; at most 25 elements per scan, pass `offset` for the next 25), `gate_probe` (a few-second check before answering; with `my_guess` it confirms or questions the model's own answer), `resolve_fragment` (a verdict on a half-remembered fragment, with evidence or leads), `verify_claim` (check a specific factual claim against current sources), `submit_resolution_feedback` (report whether a result was right) |
+| Tools | `scan_document` (a whole document or reference list in Word, PDF or text: runs the verdict engine on each checkable element, one element at a time, and returns one verdict per element with its sources; at most 25 elements per scan, pass `offset` for the next 25), `verify_claim` (check a specific factual claim against current sources), `resolve_fragment` (a verdict on a half-remembered fragment, with evidence or leads), `gate_probe` (a few-second check before answering; with `my_guess` it confirms or questions the model's own answer), `submit_resolution_feedback` (report whether a result was right) |
 | Auth | None required for basic use (free tier). OAuth 2.0 (Authorization Code + PKCE) available for authenticated use. |
 | Registry | [MCP Registry](https://registry.modelcontextprotocol.io) — `com.searchfragments/search-fragments` |
 

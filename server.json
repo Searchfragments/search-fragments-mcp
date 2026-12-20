@@ -2,14 +2,17 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.searchfragments/search-fragments",
   "title": "Search Fragments",
-  "description": "Cross-check answers, documents, and research all in one place — every AI and source, one verdict.",
+  "description": "Cross-check answers and research all in one place.",
   "websiteUrl": "https://searchfragments.com",
   "repository": {
     "url": "https://github.com/Searchfragments/search-fragments-mcp",
     "source": "github"
   },
-  "version": "0.2.7",
+  "version": "0.2.10",
   "remotes": [
-    { "type": "streamable-http", "url": "https://searchfragments.com/api/mcp" }
+    {
+      "type": "streamable-http",
+      "url": "https://searchfragments.com/api/mcp"
+    }
   ]
 }

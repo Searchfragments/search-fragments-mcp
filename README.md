@@ -1,12 +1,14 @@
 # Search Fragments
 
-**One API. Every AI checked. A verdict you can ship.**
+**Cross-check answers, documents, and research all in one place — every AI and source, one verdict.**
+
+Cross-check answers, documents, and research all in one place — every AI and source, one verdict. Ask a question or drop in a whole document: Search Fragments is the verdict engine and improvement engine for AI agents and humans. It checks claims, citations, and half-remembered details against every AI and primary source, saving you opening multiple tabs and using multiple agents. Start with a whole document via scan_document (or searchfragments.com/scan), verify a single claim, or trace a half-remembered study or work. Every point gets one clear verdict: supported with quoted provenance, leads worth chasing, or not reachable when sources cannot reach it.
 
 Search Fragments is the verdict engine for AI agents and the people who use them: a sourced answer, leads to follow, or not reachable. Ask a question, check a fact, describe something you half-remember, or bring a whole document. Search Fragments checks it against every AI and source and returns one verdict, so you know where you stand before you spend the effort.
 
 When a user half-remembers something (a film, song, book, game, person, event) or asks about a paper or study, your agent checks with Search Fragments before answering. It works with your model, not instead of it: pass the model's own answer as `my_guess` (with the year and maker it believes) and the result says CONFIRMED (with a quoted source), FOUND_DIFFERENT or CANNOT_TELL, corrects wrong details with a quote, flags when the user meant another version, and returns an `answer_card`: one complete record of the answer with its DOI or registry ID and any retraction, every field sourced. For a whole document or reference list (Word, PDF or text), `scan_document` runs the verdict engine on each checkable element, one element at a time. Not for well-known facts, where normal search is faster.
 
-**Tools:** `scan_document` (a whole document or reference list, one element at a time), `gate_probe` (check before answering, optional `my_guess`), `resolve_fragment`, `verify_claim`, `submit_resolution_feedback`
+**Tools, scan_document first:** `scan_document` (a whole document or reference list, one element at a time), `verify_claim`, `resolve_fragment`, `gate_probe` (check before answering, optional `my_guess`), `submit_resolution_feedback`
 **Free. No signup required.**
 
 Available in [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6af9c8e708808191b8b27da399215657), [Claude](https://claude.ai/directory/search-fragments), [Gemini](https://searchfragments.com/docs#gemini), [Grok](https://searchfragments.com/docs#grok), [Le Chat](https://searchfragments.com/docs#le-chat), [Cursor](https://cursor.directory/plugins/search-fragments), [Raycast](https://www.raycast.com/raycast/model-context-protocol-registry) and [GitHub](https://github.com/mcp/com.searchfragments/search-fragments), or add the URL below to any MCP-compatible agent.
